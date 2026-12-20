@@ -1,0 +1,45 @@
+from flask import Flask, jsonify, request
+app = Flask(__name__)
+students = [
+{"id": 1, "name": "Amil Bakirov", "email": "amil@example.com"}
+]
+next_id = 2
+def find_student(student_id):
+return next((s for s in students if s["id"] == student_id), None)
+@app.post("/students")
+def create_student():
+global next_id
+data = request.get_json(silent=True) or {}
+if not data.get("name") or not data.get("email"):
+return jsonify({"error": "name and email are required"}), 400
+student = {"id": next_id, "name": data["name"], "email": data["email"]}
+next_id += 1
+students.append(student)
+return jsonify(student), 201
+@app.get("/students")
+def get_students():
+return jsonify(students), 200
+@app.get("/students/<int:student_id>")
+def get_student(student_id):
+student = find_student(student_id)
+if not student:
+return jsonify({"error": "Student not found"}), 404
+return jsonify(student), 200
+@app.put("/students/<int:student_id>")
+def update_student(student_id):
+student = find_student(student_id)
+if not student:
+return jsonify({"error": "Student not found"}), 404
+data = request.get_json(silent=True) or {}
+student["name"] = data.get("name", student["name"])
+student["email"] = data.get("email", student["email"])
+return jsonify(student), 200
+@app.delete("/students/<int:student_id>")
+def delete_student(student_id):
+student = find_student(student_id)
+if not student:
+return jsonify({"error": "Student not found"}), 404
+students.remove(student)
+return jsonify({"message": "Student deleted"}), 200
+if __name__ == "__main__":
+app.run(debug=True)
