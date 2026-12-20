@@ -1,0 +1,47 @@
+def calculate_average(scores):
+total = 0.0
+for score in scores:
+total += score
+return total / len(scores) if scores else 0.0
+def get_letter_grade(avg):
+if avg >= 90:
+return "A"
+elif avg >= 75:
+return "B"
+elif avg >= 60:
+return "C"
+else:
+return "F"
+def main():
+course_title = "Python Fundamentals" # str
+passing_threshold = 60.0 # float
+student_count = 0 # int
+is_running = True # bool
+records = []
+while is_running:
+print("\n1. Add student 2. Show report 3. Exit")
+choice = input("Select option: ").strip()
+if choice == "1":
+name = input("Student name: ").strip()
+num_scores = int(input("How many scores? "))
+scores = []
+for i in range(num_scores):
+val = float(input(f"Score {i + 1}: "))
+scores.append(val)
+avg = calculate_average(scores)
+grade = get_letter_grade(avg)
+passed = avg >= passing_threshold
+records.append((name, avg, grade, passed))
+student_count += 1
+print(f"Saved {name}: avg={avg:.2f}, grade={grade}, passed={passed}")
+elif choice == "2":
+print(f"\n{course_title} Report (Total: {student_count})")
+for name, avg, grade, passed in records:
+status = "PASS" if passed else "FAIL"
+print(f"- {name}: {avg:.2f} ({grade}) [{status}]")
+elif choice == "3":
+is_running = False
+else:
+print("Invalid option.")
+if __name__ == "__main__":
+main()
