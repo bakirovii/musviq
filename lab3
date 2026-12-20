@@ -1,0 +1,11 @@
+git switch main
+git pull origin main
+git switch -c feature/update-readme
+# Edit project files...
+git add .
+git commit -m "feat: add validation and update README"
+git push -u origin feature/update-readme
+# Open & merge MR/PR targeting main on GitLab/GitHub
+git switch main
+git pull origin main
+git log --graph --oneline -n 5
